@@ -15,9 +15,9 @@ def find_user():
     conn = sqlite3.connect(DB_PATH)
     try:
         cursor = conn.cursor()
-        # Practice only: vulnerable on purpose. The input goes straight into the SQL.
-        query = f"SELECT id, name, email FROM users WHERE name = '{name}'"
-        cursor.execute(query)
+        # Use a parameterized query to avoid SQL injection from user-controlled input.
+        query = "SELECT id, name, email FROM users WHERE name = ?"
+        cursor.execute(query, (name,))
         row = cursor.fetchone()
     finally:
         conn.close()
