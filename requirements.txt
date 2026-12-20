@@ -1,0 +1,3 @@
+# Practice only: this old version has known vulnerabilities on purpose,
+# so that Dependabot raises alerts and opens a security update PR.
+requests==2.19.0
